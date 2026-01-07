@@ -1,0 +1,115 @@
+<!--
+    @swagger
+    x-internal: true
+    description: Formulaire EJS de création/édition d’une station.
+  -->
+  <%- include('../../partials/head', { title }) %>
+  <body class="bg-gray-100 min-h-screen">
+    <%- include('../../partials/header') %>
+  
+    <main class="container mx-auto py-10 px-4 max-w-2xl">
+      <h1 class="text-3xl font-bold mb-6">
+        <%= title %>
+      </h1>
+  
+      <form action="<%= action %>" method="POST" class="bg-white shadow rounded-lg p-6 space-y-4">
+        <div>
+          <label for="name" class="block text-sm font-medium text-gray-700">
+            Nom de la station
+          </label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            value="<%= data.name || '' %>"
+            class="mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring
+            <%= getFieldError(errors, 'name') ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500' %>"
+          />
+          <%- include('../../partials/form-error', { error: getFieldError(errors, 'name') }) %>
+        </div>
+  
+        <div>
+          <label for="status" class="block text-sm font-medium text-gray-700">
+            Statut
+          </label>
+          <select
+            id="status"
+            name="status"
+            class="mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring
+            <%= getFieldError(errors, 'status') ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500' %>"
+          >
+            <option value="">-- Sélectionnez un statut --</option>
+            <% statuses.forEach(s => { %>
+              <option value="<%= s %>" <%= data.status === s ? 'selected' : '' %>>
+                <%= s %>
+              </option>
+            <% }) %>
+          </select>
+          <%- include('../../partials/form-error', { error: getFieldError(errors, 'status') }) %>
+        </div>
+  
+        <fieldset class="border rounded-md p-4">
+          <legend class="px-2 text-sm font-medium text-gray-700">Spécifications (optionnelles)</legend>
+  
+          <div class="mt-2 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div>
+              <label for="cpu" class="block text-gray-700">CPU</label>
+              <input
+                type="text"
+                id="cpu"
+                name="cpu"
+                value="<%= data.cpu || '' %>"
+                class="mt-1 block w-full rounded-md border px-2 py-1 text-sm border-gray-300 focus:outline-none focus:ring-blue-500"
+              />
+            </div>
+            <div>
+              <label for="gpu" class="block text-gray-700">GPU</label>
+              <input
+                type="text"
+                id="gpu"
+                name="gpu"
+                value="<%= data.gpu || '' %>"
+                class="mt-1 block w-full rounded-md border px-2 py-1 text-sm border-gray-300 focus:outline-none focus:ring-blue-500"
+              />
+            </div>
+            <div>
+              <label for="ram" class="block text-gray-700">RAM</label>
+              <input
+                type="text"
+                id="ram"
+                name="ram"
+                value="<%= data.ram || '' %>"
+                class="mt-1 block w-full rounded-md border px-2 py-1 text-sm border-gray-300 focus:outline-none focus:ring-blue-500"
+              />
+            </div>
+            <div>
+              <label for="storage" class="block text-gray-700">Stockage</label>
+              <input
+                type="text"
+                id="storage"
+                name="storage"
+                value="<%= data.storage || '' %>"
+                class="mt-1 block w-full rounded-md border px-2 py-1 text-sm border-gray-300 focus:outline-none focus:ring-blue-500"
+              />
+            </div>
+          </div>
+        </fieldset>
+  
+        <div class="flex items-center justify-between pt-4">
+          <a href="/stations" class="text-sm text-gray-600 hover:underline">
+            ← Retour à la liste des stations
+          </a>
+          <button
+            type="submit"
+            class="inline-flex items-center px-4 py-2 rounded-md bg-blue-600 text-white text-sm font-medium hover:bg-blue-700"
+          >
+            Enregistrer
+          </button>
+        </div>
+      </form>
+    </main>
+  
+    <%- include('../../partials/footer') %>
+  </body>
+  </html>
+  

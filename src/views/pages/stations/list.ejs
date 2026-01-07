@@ -1,0 +1,68 @@
+<!--
+    @swagger
+    x-internal: true
+    description: Liste des stations avec statut et specs résumées.
+  -->
+  <%- include('../../partials/head', { title }) %>
+  <body class="bg-gray-100 min-h-screen">
+    <%- include('../../partials/header') %>
+  
+    <main class="container mx-auto py-10 px-4 space-y-6">
+      <header class="flex items-baseline justify-between">
+        <div>
+          <h1 class="text-3xl font-bold mb-1">Liste des stations</h1>
+          <p class="text-gray-600">
+            <%= count %> station<%= count > 1 ? 's' : '' %> configurée<%= count > 1 ? 's' : '' %>.
+          </p>
+        </div>
+      </header>
+  
+      <% if (stations.length === 0) { %>
+        <p class="text-gray-500">Aucune station pour le moment.</p>
+      <% } else { %>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <% stations.forEach(station => { %>
+            <article class="bg-white rounded-lg shadow p-6 flex flex-col h-full">
+              <header class="flex items-center justify-between mb-3">
+                <h2 class="text-xl font-semibold"><%= station.name %></h2>
+  
+                <span class="
+                  text-xs font-semibold px-2 py-1 rounded-full
+                  <%= station.status === 'available'
+                    ? 'bg-green-100 text-green-700'
+                    : station.status === 'maintenance'
+                    ? 'bg-yellow-100 text-yellow-700'
+                    : 'bg-red-100 text-red-700' %>
+                ">
+                  <%= station.status %>
+                </span>
+              </header>
+  
+              <div class="text-sm text-gray-600 flex-1">
+                <% if (station.specs && station.specs.cpu) { %>
+                  <p><span class="font-semibold">CPU :</span> <%= station.specs.cpu %></p>
+                <% } %>
+                <% if (station.specs && station.specs.gpu) { %>
+                  <p><span class="font-semibold">GPU :</span> <%= station.specs.gpu %></p>
+                <% } %>
+                <% if (station.specs && station.specs.ram) { %>
+                  <p><span class="font-semibold">RAM :</span> <%= station.specs.ram %></p>
+                <% } %>
+              </div>
+  
+              <a
+                href="/stations/<%= station.id %>"
+                class="mt-4 inline-block text-blue-600 text-sm font-medium hover:underline"
+              >
+                Voir détails →
+              </a>
+            </article>
+          <% }) %>
+        </div>
+      <% } %>
+    </main>
+  
+    <%- include('../../partials/footer') %>
+  </body>
+  </html>
+  

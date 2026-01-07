@@ -1,0 +1,53 @@
+<!--
+  @swagger
+  x-internal: true
+  description: Page d'accueil - liste des tournois ouverts.
+-->
+<%- include('../partials/head', { title }) %>
+<body class="bg-gray-100 min-h-screen">
+  <%- include('../partials/header') %>
+
+  <main class="container mx-auto py-10 px-4">
+    <section class="mb-10">
+      <h1 class="text-3xl font-bold mb-2">Tournois ouverts</h1>
+      <p class="text-gray-600 text-sm">
+        Inscrivez-vous a un tournoi en cours d'ouverture.
+      </p>
+    </section>
+
+    <% if (!tournaments || tournaments.length === 0) { %>
+      <div class="bg-white shadow rounded-lg p-6 text-gray-600">
+        Aucun tournoi ouvert pour le moment.
+      </div>
+    <% } else { %>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <% tournaments.forEach((tournament) => { %>
+          <div class="bg-white shadow rounded-lg p-5 flex flex-col justify-between">
+            <div>
+              <h2 class="text-xl font-semibold mb-1"><%= tournament.name %></h2>
+              <p class="text-sm text-gray-500"><%= tournament.game %></p>
+              <div class="mt-3 text-xs text-gray-600 space-y-1">
+                <div>Format: <span class="font-semibold"><%= tournament.format %></span></div>
+                <div>Debut: <%= new Date(tournament.startDate).toLocaleString() %></div>
+                <% if (tournament.endDate) { %>
+                  <div>Fin: <%= new Date(tournament.endDate).toLocaleString() %></div>
+                <% } %>
+              </div>
+            </div>
+            <div class="mt-4">
+              <a
+                href="/tournaments/<%= tournament.id %>"
+                class="inline-flex items-center px-4 py-2 rounded-md bg-blue-600 text-white text-sm hover:bg-blue-700"
+              >
+                Voir le tournoi
+              </a>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </main>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>

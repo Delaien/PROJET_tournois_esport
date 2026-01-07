@@ -1,0 +1,54 @@
+<!--
+    @swagger
+    x-internal: true
+    description: Liste des jeux avec affichage dynamique (Prisma).
+  -->
+  <%- include('../../partials/head', { title }) %>
+  <body class="bg-gray-100 min-h-screen">
+    <%- include('../../partials/header') %>
+  
+    <main class="container mx-auto py-10 px-4 space-y-6">
+      <header class="flex items-baseline justify-between">
+        <div>
+          <h1 class="text-3xl font-bold mb-1">Liste des jeux</h1>
+          <p class="text-gray-600">
+            <%= count %> jeu<%= count > 1 ? 'x' : '' %> disponible<%= count > 1 ? 's' : '' %>.
+          </p>
+        </div>
+      </header>
+  
+      <% if (games.length === 0) { %>
+        <p class="text-gray-500">Aucun jeu pour le moment.</p>
+      <% } else { %>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <% games.forEach(game => { %>
+            <article class="bg-white rounded-lg shadow p-6 flex flex-col h-full">
+              <h2 class="text-xl font-semibold mb-1"><%= game.name %></h2>
+              <span class="text-sm text-gray-500 mb-2"><%= game.genre %></span>
+  
+              <p class="text-sm text-gray-600 mb-4">
+                Joueurs : <span class="font-medium"><%= game.minPlayers %> - <%= game.maxPlayers %></span>
+              </p>
+  
+              <% if (game.description) { %>
+                <p class="text-sm text-gray-600 flex-1">
+                  <%= game.description %>
+                </p>
+              <% } %>
+  
+              <a
+                href="/games/<%= game.id %>"
+                class="mt-4 inline-block text-blue-600 text-sm font-medium hover:underline"
+              >
+                Voir détails →
+              </a>
+            </article>
+          <% }) %>
+        </div>
+      <% } %>
+    </main>
+  
+    <%- include('../../partials/footer') %>
+  </body>
+  </html>
+  

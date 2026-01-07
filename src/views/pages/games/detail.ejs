@@ -1,0 +1,46 @@
+<!--
+    @swagger
+    x-internal: true
+    description: Détail d’un jeu unique (données Prisma).
+  -->
+  <%- include('../../partials/head', { title }) %>
+  <body class="bg-gray-100 min-h-screen">
+    <%- include('../../partials/header') %>
+  
+    <main class="container mx-auto py-10 px-4 space-y-6">
+      <a href="/games" class="text-blue-600 text-sm hover:underline">
+        ← Retour à la liste des jeux
+      </a>
+  
+      <section class="bg-white rounded-lg shadow p-6 space-y-4">
+        <header>
+          <h1 class="text-3xl font-bold mb-1"><%= game.name %></h1>
+          <p class="text-gray-500 text-sm"><%= game.genre %></p>
+        </header>
+  
+        <dl class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <dt class="font-semibold text-gray-700">Année de sortie</dt>
+            <dd class="text-gray-800"><%= game.releaseYear %></dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-gray-700">Joueurs</dt>
+            <dd class="text-gray-800">
+              <%= game.minPlayers %> - <%= game.maxPlayers %>
+            </dd>
+          </div>
+        </dl>
+  
+        <% if (game.description) { %>
+          <section>
+            <h2 class="text-lg font-semibold mb-1">Description</h2>
+            <p class="text-gray-700"><%= game.description %></p>
+          </section>
+        <% } %>
+      </section>
+    </main>
+  
+    <%- include('../../partials/footer') %>
+  </body>
+  </html>
+  

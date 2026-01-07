@@ -1,0 +1,99 @@
+<!--
+    @swagger
+    x-internal: true
+    description: Formulaire EJS de création/édition d’un jeu (Game).
+  -->
+  <%- include('../../partials/head', { title }) %>
+  <body class="bg-gray-100 min-h-screen">
+    <%- include('../../partials/header') %>
+  
+    <main class="container mx-auto py-10 px-4 max-w-2xl">
+      <h1 class="text-3xl font-bold mb-6">
+        <%= title %>
+      </h1>
+  
+      <form action="<%= action %>" method="POST" class="bg-white shadow rounded-lg p-6 space-y-4">
+        <div>
+          <label for="name" class="block text-sm font-medium text-gray-700">
+            Nom du jeu
+          </label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            value="<%= data.name || '' %>"
+            class="mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring
+            <%= getFieldError(errors, 'name') ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500' %>"
+          />
+          <%- include('../../partials/form-error', { error: getFieldError(errors, 'name') }) %>
+        </div>
+  
+        <div>
+          <label for="genre" class="block text-sm font-medium text-gray-700">
+            Genre
+          </label>
+          <select
+            id="genre"
+            name="genre"
+            class="mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring
+            <%= getFieldError(errors, 'genre') ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500' %>"
+          >
+            <option value="">-- Sélectionnez un genre --</option>
+            <% genres.forEach(g => { %>
+              <option value="<%= g %>" <%= data.genre === g ? 'selected' : '' %>>
+                <%= g %>
+              </option>
+            <% }) %>
+          </select>
+          <%- include('../../partials/form-error', { error: getFieldError(errors, 'genre') }) %>
+        </div>
+  
+        <div>
+          <label for="maxPlayers" class="block text-sm font-medium text-gray-700">
+            Nombre maximum de joueurs
+          </label>
+          <input
+            type="number"
+            id="maxPlayers"
+            name="maxPlayers"
+            min="1"
+            max="100"
+            value="<%= data.maxPlayers || '' %>"
+            class="mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring
+            <%= getFieldError(errors, 'maxPlayers') ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500' %>"
+          />
+          <%- include('../../partials/form-error', { error: getFieldError(errors, 'maxPlayers') }) %>
+        </div>
+  
+        <div>
+          <label for="description" class="block text-sm font-medium text-gray-700">
+            Description (optionnelle)
+          </label>
+          <textarea
+            id="description"
+            name="description"
+            rows="3"
+            class="mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring
+            <%= getFieldError(errors, 'description') ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500' %>"
+          ><%= data.description || '' %></textarea>
+          <%- include('../../partials/form-error', { error: getFieldError(errors, 'description') }) %>
+        </div>
+  
+        <div class="flex items-center justify-between pt-4">
+          <a href="/games" class="text-sm text-gray-600 hover:underline">
+            ← Retour à la liste des jeux
+          </a>
+          <button
+            type="submit"
+            class="inline-flex items-center px-4 py-2 rounded-md bg-blue-600 text-white text-sm font-medium hover:bg-blue-700"
+          >
+            Enregistrer
+          </button>
+        </div>
+      </form>
+    </main>
+  
+    <%- include('../../partials/footer') %>
+  </body>
+  </html>
+  

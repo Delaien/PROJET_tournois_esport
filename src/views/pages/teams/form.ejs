@@ -1,0 +1,71 @@
+<!--
+  @swagger
+  x-internal: true
+  description: Page creation d'equipe.
+-->
+<%- include('../../partials/head', { title }) %>
+<body class="bg-gray-100 min-h-screen">
+  <%- include('../../partials/header') %>
+
+  <main class="container mx-auto max-w-xl py-10 px-4">
+    <div class="bg-white shadow rounded-lg p-6">
+      <h1 class="text-2xl font-bold mb-4">Creer une equipe</h1>
+
+      <% if (globalError) { %>
+        <div class="mb-4 rounded-md bg-red-50 border border-red-200 px-4 py-2 text-sm text-red-700">
+          <%= globalError %>
+        </div>
+      <% } %>
+
+      <form action="/teams" method="POST" class="space-y-4">
+        <div>
+          <label for="name" class="block text-sm font-medium text-gray-700">
+            Nom de l'equipe
+          </label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            required
+            value="<%= data.name || '' %>"
+            class="mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring border-gray-300 focus:ring-blue-500"
+          />
+          <% const nameError = errors.find((err) => err.field === 'name'); %>
+          <% if (nameError) { %>
+            <p class="mt-1 text-xs text-red-600"><%= nameError.message %></p>
+          <% } %>
+        </div>
+
+        <div>
+          <label for="tag" class="block text-sm font-medium text-gray-700">
+            Tag (3-5 caracteres, majuscules/chiffres)
+          </label>
+          <input
+            type="text"
+            id="tag"
+            name="tag"
+            required
+            value="<%= data.tag || '' %>"
+            class="mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:outline-none focus:ring border-gray-300 focus:ring-blue-500"
+          />
+          <% const tagError = errors.find((err) => err.field === 'tag'); %>
+          <% if (tagError) { %>
+            <p class="mt-1 text-xs text-red-600"><%= tagError.message %></p>
+          <% } %>
+        </div>
+
+        <div class="pt-2">
+          <button
+            type="submit"
+            class="w-full inline-flex justify-center items-center px-4 py-2 rounded-md bg-blue-600 text-white text-sm font-medium hover:bg-blue-700"
+          >
+            Creer l'equipe
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <%- include('../../partials/footer') %>
+</body>
+</html>

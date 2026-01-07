@@ -1,0 +1,82 @@
+<!--
+    @swagger
+    x-internal: true
+    description: Page listant toutes les réservations (bookings).
+  -->
+  <%- include('../../partials/head', { title }) %>
+  <body class="bg-gray-100 min-h-screen">
+    <%- include('../../partials/header') %>
+  
+    <main class="container mx-auto py-10 px-4">
+      <div class="flex items-center justify-between mb-6">
+        <h1 class="text-3xl font-bold">Réservations</h1>
+        <a
+          href="/bookings/new"
+          class="inline-flex items-center px-4 py-2 rounded-md bg-blue-600 text-white text-sm font-medium hover:bg-blue-700"
+        >
+          Nouvelle réservation
+        </a>
+      </div>
+  
+      <% if (bookings.length === 0) { %>
+        <p class="text-gray-600">
+          Aucune réservation pour le moment.
+        </p>
+      <% } else { %>
+        <div class="overflow-x-auto bg-white shadow rounded-lg">
+          <table class="min-w-full divide-y divide-gray-200 text-sm">
+            <thead class="bg-gray-50">
+              <tr>
+                <th class="px-4 py-2 text-left font-medium text-gray-700">ID</th>
+                <th class="px-4 py-2 text-left font-medium text-gray-700">Utilisateur</th>
+                <th class="px-4 py-2 text-left font-medium text-gray-700">Station</th>
+                <th class="px-4 py-2 text-left font-medium text-gray-700">Début</th>
+                <th class="px-4 py-2 text-left font-medium text-gray-700">Fin</th>
+                <th class="px-4 py-2 text-left font-medium text-gray-700">Statut</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+              <% bookings.forEach(booking => { %>
+                <tr>
+                  <td class="px-4 py-2"><%= booking.id %></td>
+                  <td class="px-4 py-2">
+                    <%= booking.user ? booking.user.username : '—' %>
+                    <span class="block text-xs text-gray-500">
+                      <%= booking.user ? booking.user.email : '' %>
+                    </span>
+                  </td>
+                  <td class="px-4 py-2">
+                    <%= booking.station ? booking.station.name : '—' %>
+                  </td>
+                  <td class="px-4 py-2">
+                    <%= new Date(booking.startTime).toLocaleString('fr-FR') %>
+                  </td>
+                  <td class="px-4 py-2">
+                    <%= new Date(booking.endTime).toLocaleString('fr-FR') %>
+                  </td>
+                  <td class="px-4 py-2">
+                    <span class="inline-flex items-center px-2 py-1 rounded text-xs
+                      <%= booking.status === 'confirmed'
+                            ? 'bg-green-100 text-green-700'
+                            : booking.status === 'cancelled'
+                            ? 'bg-red-100 text-red-700'
+                            : 'bg-gray-100 text-gray-700' %>">
+                      <%= booking.status %>
+                    </span>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+  
+        <p class="mt-4 text-xs text-gray-500">
+          Total : <%= count %> réservation(s)
+        </p>
+      <% } %>
+    </main>
+  
+    <%- include('../../partials/footer') %>
+  </body>
+  </html>
+  

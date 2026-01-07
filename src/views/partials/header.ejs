@@ -1,0 +1,35 @@
+<!--
+  @swagger
+  x-internal: true
+  description: Partial EJS pour le header et la navigation principale.
+-->
+<header class="bg-gray-900 text-white">
+  <nav class="container mx-auto flex items-center justify-between py-4 px-4">
+    <a href="/" class="text-xl font-bold">
+      Tournois E-sport
+    </a>
+    <ul class="flex gap-4 text-sm">
+      <% if (currentUser) { %>
+        <li>
+          <a href="/" class="hover:text-blue-400">Tournois</a>
+        </li>
+        <li>
+          <a href="/teams/new" class="hover:text-blue-400">Creer equipe</a>
+        </li>
+        <li class="ml-4 text-xs text-gray-300 flex items-center gap-2">
+          Connecte en tant que <span class="font-semibold"><%= currentUser.email %></span>
+          <a href="/logout" class="ml-2 px-2 py-1 rounded bg-red-600 text-white hover:bg-red-700">
+            Logout
+          </a>
+        </li>
+      <% } else { %>
+        <li>
+          <a href="/login" class="hover:text-blue-400">Se connecter</a>
+        </li>
+        <li>
+          <a href="/register" class="hover:text-blue-400">Creer un compte</a>
+        </li>
+      <% } %>
+    </ul>    
+  </nav>
+</header>

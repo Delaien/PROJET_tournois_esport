@@ -1,0 +1,76 @@
+<!--
+  @swagger
+  x-internal: true
+  description: Page detail d'un tournoi avec inscriptions.
+-->
+<%- include('../../partials/head', { title }) %>
+<body class="bg-gray-100 min-h-screen">
+  <%- include('../../partials/header') %>
+
+  <main class="container mx-auto py-10 px-4">
+    <div class="bg-white shadow rounded-lg p-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h1 class="text-3xl font-bold"><%= tournament.name %></h1>
+          <p class="text-sm text-gray-500"><%= tournament.game %></p>
+        </div>
+        <% if (tournament.status === 'OPEN') { %>
+          <a
+            href="/tournaments/<%= tournament.id %>/register"
+            class="inline-flex items-center px-4 py-2 rounded-md bg-blue-600 text-white text-sm hover:bg-blue-700"
+          >
+            S'inscrire
+          </a>
+        <% } %>
+      </div>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <div class="text-sm text-gray-700 space-y-1">
+          <div>Format: <span class="font-semibold"><%= tournament.format %></span></div>
+          <div>Statut: <span class="font-semibold"><%= tournament.status %></span></div>
+          <div>Places: <span class="font-semibold"><%= tournament.maxParticipants %></span></div>
+          <div>Prize pool: <span class="font-semibold"><%= tournament.prizePool %></span></div>
+        </div>
+        <div class="text-sm text-gray-700 space-y-1">
+          <div>Debut: <%= new Date(tournament.startDate).toLocaleString() %></div>
+          <% if (tournament.endDate) { %>
+            <div>Fin: <%= new Date(tournament.endDate).toLocaleString() %></div>
+          <% } %>
+          <div>Organisateur: <%= tournament.organizer?.email || 'N/A' %></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="mt-8">
+      <h2 class="text-2xl font-semibold mb-4">Inscriptions</h2>
+
+      <% if (!tournament.registrations || tournament.registrations.length === 0) { %>
+        <div class="bg-white shadow rounded-lg p-6 text-gray-600">
+          Aucune inscription pour le moment.
+        </div>
+      <% } else { %>
+        <div class="bg-white shadow rounded-lg divide-y">
+          <% tournament.registrations.forEach((registration) => { %>
+            <div class="p-4 flex items-center justify-between text-sm">
+              <div>
+                <% if (registration.player) { %>
+                  <div class="font-semibold"><%= registration.player.username %></div>
+                  <div class="text-gray-500">Joueur</div>
+                <% } else if (registration.team) { %>
+                  <div class="font-semibold"><%= registration.team.name %> (<%= registration.team.tag %>)</div>
+                  <div class="text-gray-500">Equipe - Capitaine: <%= registration.team.captain?.username || 'N/A' %></div>
+                <% } %>
+              </div>
+              <div class="text-gray-600">
+                <span class="font-semibold"><%= registration.status %></span>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+    </section>
+  </main>
+
+  <%- include('../../partials/footer') %>
+</body>
+</html>

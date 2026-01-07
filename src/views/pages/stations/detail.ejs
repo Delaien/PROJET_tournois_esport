@@ -1,0 +1,86 @@
+<!--
+    @swagger
+    x-internal: true
+    description: Détail d’une station avec specs complètes et périphériques.
+  -->
+  <%- include('../../partials/head', { title }) %>
+  <body class="bg-gray-100 min-h-screen">
+    <%- include('../../partials/header') %>
+  
+    <main class="container mx-auto py-10 px-4 space-y-6">
+      <a href="/stations" class="text-blue-600 text-sm hover:underline">
+        ← Retour à la liste des stations
+      </a>
+  
+      <section class="bg-white rounded-lg shadow p-6 space-y-6">
+        <header class="flex items-center justify-between">
+          <div>
+            <h1 class="text-3xl font-bold mb-1"><%= station.name %></h1>
+          </div>
+  
+          <span class="
+            text-xs font-semibold px-3 py-1 rounded-full
+            <%= station.status === 'available'
+              ? 'bg-green-100 text-green-700'
+              : station.status === 'maintenance'
+              ? 'bg-yellow-100 text-yellow-700'
+              : 'bg-red-100 text-red-700' %>
+          ">
+            <%= station.status %>
+          </span>
+        </header>
+  
+        <section>
+          <h2 class="text-lg font-semibold mb-2">Spécifications</h2>
+          <dl class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <% if (station.specs && station.specs.cpu) { %>
+              <div>
+                <dt class="font-semibold text-gray-700">CPU</dt>
+                <dd class="text-gray-800"><%= station.specs.cpu %></dd>
+              </div>
+            <% } %>
+            <% if (station.specs && station.specs.gpu) { %>
+              <div>
+                <dt class="font-semibold text-gray-700">GPU</dt>
+                <dd class="text-gray-800"><%= station.specs.gpu %></dd>
+              </div>
+            <% } %>
+            <% if (station.specs && station.specs.ram) { %>
+              <div>
+                <dt class="font-semibold text-gray-700">RAM</dt>
+                <dd class="text-gray-800"><%= station.specs.ram %></dd>
+              </div>
+            <% } %>
+            <% if (station.specs && station.specs.storage) { %>
+              <div>
+                <dt class="font-semibold text-gray-700">Stockage</dt>
+                <dd class="text-gray-800"><%= station.specs.storage %></dd>
+              </div>
+            <% } %>
+          </dl>
+        </section>
+  
+        <section>
+          <h2 class="text-lg font-semibold mb-2">Périphériques</h2>
+          <ul class="text-sm text-gray-800 space-y-1">
+            <% if (station.peripherals && station.peripherals.monitor) { %>
+              <li><span class="font-semibold">Écran :</span> <%= station.peripherals.monitor %></li>
+            <% } %>
+            <% if (station.peripherals && station.peripherals.keyboard) { %>
+              <li><span class="font-semibold">Clavier :</span> <%= station.peripherals.keyboard %></li>
+            <% } %>
+            <% if (station.peripherals && station.peripherals.mouse) { %>
+              <li><span class="font-semibold">Souris :</span> <%= station.peripherals.mouse %></li>
+            <% } %>
+            <% if (station.peripherals && station.peripherals.headset) { %>
+              <li><span class="font-semibold">Casque :</span> <%= station.peripherals.headset %></li>
+            <% } %>
+          </ul>
+        </section>
+      </section>
+    </main>
+  
+    <%- include('../../partials/footer') %>
+  </body>
+  </html>
+  
